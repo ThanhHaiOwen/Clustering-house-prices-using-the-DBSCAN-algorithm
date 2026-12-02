@@ -783,40 +783,170 @@
        ================================================================= */
     .stats-kpi-row {
       display: grid;
-      grid-template-columns: repeat(4, 1fr);
+      grid-template-columns: repeat(3, 1fr);
       gap: 1rem;
       margin-bottom: 1.5rem;
     }
 
-    @media (max-width: 900px) {
+    @media (max-width: 1024px) {
       .stats-kpi-row { grid-template-columns: repeat(2, 1fr); }
+    }
+
+    @media (max-width: 600px) {
+      .stats-kpi-row { grid-template-columns: 1fr; }
     }
 
     .stat-card-re {
       background: var(--bg-white);
       border: 1px solid var(--border-light);
       border-radius: var(--radius-card);
-      padding: 1.15rem 1.25rem;
+      padding: 1.1rem 1.25rem;
       box-shadow: var(--shadow-card);
+      position: relative;
+      overflow: hidden;
     }
 
     .stat-card-re .num {
-      font-size: 1.65rem;
+      font-size: 1.55rem;
       font-weight: 800;
       color: var(--text-dark);
-      margin: 0.3rem 0;
+      margin: 0.25rem 0;
       letter-spacing: -0.02em;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .stat-card-re .kpi-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    .dashboard-section-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 1.75rem 0 0.85rem 0;
+      padding-bottom: 0.45rem;
+      border-bottom: 2px solid var(--border-light);
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .dashboard-section-header h2 {
+      font-size: 1.05rem;
+      font-weight: 800;
+      color: var(--text-dark);
+      margin: 0;
+      letter-spacing: -0.015em;
+    }
+
+    .dashboard-section-header span {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .chart-toggle-group {
+      display: inline-flex;
+      background: #f3f4f6;
+      border-radius: 6px;
+      padding: 2px;
+      gap: 2px;
+    }
+
+    .chart-toggle-btn {
+      border: none;
+      background: transparent;
+      padding: 0.28rem 0.65rem;
+      font-family: inherit;
+      font-size: 0.74rem;
+      font-weight: 600;
+      color: var(--text-muted);
+      border-radius: 4px;
+      cursor: pointer;
+      transition: all 0.15s;
+    }
+
+    .chart-toggle-btn.active {
+      background: #ffffff;
+      color: var(--re-blue);
+      box-shadow: 0 1px 2px rgba(0, 0, 0, 0.08);
+    }
+
+    .chart-insight-note {
+      margin-top: 0.75rem;
+      padding: 0.6rem 0.85rem;
+      background: #f8fafc;
+      border-left: 3px solid var(--re-blue);
+      border-radius: 4px;
+      font-size: 0.78rem;
+      color: var(--text-body);
+      line-height: 1.45;
     }
 
     .charts-two-col {
       display: grid;
       grid-template-columns: 1fr 1fr;
       gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .charts-asymmetric {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 1.25rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .insights-three-col {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
       margin-bottom: 1.5rem;
     }
 
-    @media (max-width: 900px) {
-      .charts-two-col { grid-template-columns: 1fr; }
+    @media (max-width: 960px) {
+      .charts-two-col, .charts-asymmetric, .insights-three-col { grid-template-columns: 1fr; }
+    }
+
+    .insight-action-card {
+      background: var(--bg-white);
+      border: 1px solid var(--border-light);
+      border-top: 3px solid var(--re-blue);
+      border-radius: var(--radius-card);
+      padding: 1.1rem 1.2rem;
+      box-shadow: var(--shadow-card);
+    }
+
+    .insight-action-card h3 {
+      font-size: 0.9rem;
+      font-weight: 700;
+      margin: 0 0 0.4rem 0;
+      color: var(--text-dark);
+    }
+
+    .insight-action-card p {
+      font-size: 0.8rem;
+      color: var(--text-body);
+      margin: 0;
+      line-height: 1.5;
+    }
+
+    .compare-select-row {
+      display: flex;
+      gap: 0.5rem;
+      align-items: center;
+      flex-wrap: wrap;
+    }
+
+    .compare-select {
+      padding: 0.25rem 0.5rem;
+      border: 1px solid var(--border-color);
+      border-radius: 4px;
+      font-family: inherit;
+      font-size: 0.75rem;
+      font-weight: 600;
+      background: #ffffff;
+      color: var(--text-dark);
     }
 
     .re-table-wrap {
@@ -1174,9 +1304,9 @@
     <div class="container-std">
       <div class="section-top-bar">
         <div>
-          <h1>Báo Cáo Thống Kê Phân Cụm Thị Trường Bất Động Sản Seattle (DBSCAN)</h1>
+          <h1>Dashboard Thống Kê Phân Cụm Thị Trường Bất Động Sản Seattle (DBSCAN)</h1>
           <p>
-            Tổng hợp mặt bằng giá, diện tích tiêu chuẩn và mật độ phân bố của 21,436 bất động sản tại King County được phân tách bởi thuật toán DBSCAN.
+            Phân tích toàn diện 21,436 giao dịch ($11.59 tỷ USD) tại King County theo 6 phân khúc mật độ tự nhiên và nhóm ngoại lai (Outliers), tích hợp so sánh đa chiều, xu hướng thời gian và điểm nóng Zipcode.
           </p>
         </div>
         <button class="property-btn" style="width: auto; padding: 0.55rem 1.1rem;" onclick="downloadMarketCSV()">
@@ -1184,61 +1314,261 @@
         </button>
       </div>
 
+      <!-- 6 KPI Cards -->
       <div class="stats-kpi-row">
         <div class="stat-card-re">
-          <div style="font-size: 0.73rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">TỔNG GIAO DỊCH PHÂN TÍCH</div>
-          <div class="num">21,436</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Khu vực King County, Seattle</div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">TỔNG GIAO DỊCH PHÂN TÍCH</div>
+          <div class="num">21,436 <span style="font-size: 0.9rem; font-weight: 600; color: var(--text-muted);">căn</span></div>
+          <div class="kpi-sub">King County (05/2014 – 05/2015) • 70 mã Zipcode</div>
         </div>
         <div class="stat-card-re">
-          <div style="font-size: 0.73rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">PHÂN KHÚC CHỦ ĐẠO</div>
-          <div class="num" style="color: var(--re-blue);">41.5%</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Cụm 0 — Nhà phổ thông ($375k)</div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">TỔNG GIÁ TRỊ VỐN HÓA</div>
+          <div class="num" style="color: var(--re-blue);">$11.59 Tỷ</div>
+          <div class="kpi-sub">Trung vị toàn vùng: <strong>$450,000</strong> • TB <strong>$264/sqft</strong></div>
         </div>
         <div class="stat-card-re">
-          <div style="font-size: 0.73rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">PHÂN KHÚC BIỆT THỰ</div>
-          <div class="num" style="color: var(--re-teal);">$1.28M</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Cụm 3 — Bellevue & Mercer Island</div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">PHÂN KHÚC CHỦ ĐẠO (CỤM 0)</div>
+          <div class="num" style="color: #2563eb;">41.5% <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">số căn</span></div>
+          <div class="kpi-sub">Chiếm 30.85% vốn hóa ($3.57 tỷ) • Trung vị $375k</div>
         </div>
         <div class="stat-card-re">
-          <div style="font-size: 0.73rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">BẤT ĐỘNG SẢN NGOẠI LAI</div>
-          <div class="num" style="color: var(--re-red);">388 Căn</div>
-          <div style="font-size: 0.8rem; color: var(--text-muted);">Chiếm 1.81% (Cụm -1 Outliers)</div>
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">NHÓM CAO CẤP & SIÊU SANG</div>
+          <div class="num" style="color: #7c3aed;">32.85% <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">vốn hóa</span></div>
+          <div class="kpi-sub">Cụm 4, 5, 3 chỉ chiếm 19.2% số căn nhưng giữ $3.80 tỷ</div>
+        </div>
+        <div class="stat-card-re">
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">HIỆU ỨNG VEN HỒ (WATERFRONT)</div>
+          <div class="num" style="color: var(--re-teal);">3.11x <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">giá trị</span></div>
+          <div class="kpi-sub">163 căn mặt hồ trung vị <strong>$1.40M</strong> vs thường $450k</div>
+        </div>
+        <div class="stat-card-re">
+          <div style="font-size: 0.72rem; font-weight: 700; color: var(--text-muted); text-transform: uppercase;">BẤT ĐỘNG SẢN NGOẠI LAI (-1)</div>
+          <div class="num" style="color: var(--re-red);">388 Căn <span style="font-size: 0.85rem; font-weight: 600; color: var(--text-muted);">(1.81%)</span></div>
+          <div class="kpi-sub">108 siêu dinh thự (&ge;$1M, max $7.7M) & 280 căn đặc thù</div>
+        </div>
+      </div>
+
+      <!-- SECTION 1: STRUCTURE & PRICING -->
+      <div class="dashboard-section-header">
+        <h2>1. Cơ Cấu Thị Phần & Biên Độ Định Giá Theo Cụm DBSCAN</h2>
+        <span>So sánh tỷ trọng số lượng vs. vốn hóa và độ phân tán giá từng phân khúc</span>
+      </div>
+
+      <div class="charts-two-col">
+        <div class="re-card">
+          <div class="re-card-title">
+            <span>Thị Phần Số Lượng (% Căn) vs. Thị Phần Vốn Hóa (% USD)</span>
+          </div>
+          <div style="height: 295px;">
+            <canvas id="reShareCompareChart"></canvas>
+          </div>
+          <div class="chart-insight-note">
+            <strong>Insight:</strong> Cụm 0 & 2 (Mass Market) chiếm <strong>69.7%</strong> số giao dịch nhưng chỉ tạo ra 59.1% giá trị. Ngược lại, nhóm Cao cấp & Siêu sang (Cụm 4, 5, 3) chiếm 19.2% số lượng nhưng đóng góp tới <strong>32.9% tổng vốn hóa</strong> ($3.80 tỷ).
+          </div>
+        </div>
+
+        <div class="re-card">
+          <div class="re-card-title">
+            <span>Biên Độ Giá Theo Cụm (Khoảng Tứ Phân Vị P25 – P75 & Trung Vị)</span>
+            <div class="chart-toggle-group">
+              <button class="chart-toggle-btn active" id="btnPriceModeRange" onclick="switchPriceChartMode('range')">Khoảng P25–P75</button>
+              <button class="chart-toggle-btn" id="btnPriceModeMean" onclick="switchPriceChartMode('mean')">Median vs Mean</button>
+            </div>
+          </div>
+          <div style="height: 295px;">
+            <canvas id="rePriceChart"></canvas>
+          </div>
+          <div class="chart-insight-note" id="priceChartInsight">
+            <strong>Insight:</strong> 6 cụm chuẩn có dải giá P25–P75 gọn gàng và tách biệt rõ rệt. Riêng Cụm -1 (Outliers) có biên độ trải rộng cực lớn ($199k – $1.38M, độ lệch Mean/Median tới <strong>+210%</strong>).
+          </div>
         </div>
       </div>
 
       <div class="charts-two-col">
         <div class="re-card">
           <div class="re-card-title">
-            <span>So Sánh Giá Trung Vị (Median) & Trung Bình (Mean) Theo Cụm ($)</span>
+            <span>Đơn Giá Trung Bình Trên Mỗi Sqft ($/Sqft) Giữa Các Cụm</span>
           </div>
-          <div style="height: 290px;">
-            <canvas id="rePriceChart"></canvas>
+          <div style="height: 270px;">
+            <canvas id="rePpsChart"></canvas>
+          </div>
+          <div class="chart-insight-note">
+            <strong>Insight:</strong> Đơn giá tạo hình chữ U nhẹ: Cụm 1 ($271/sqft) cao hơn Cụm 0 ($252/sqft) do hiệu ứng diện tích nhỏ tại khu vực gần nội đô; Cụm 3 đạt đỉnh <strong>$342/sqft</strong> tại Bellevue & Mercer Island.
           </div>
         </div>
 
         <div class="re-card">
           <div class="re-card-title">
-            <span>Đơn Giá Trung Bình Trên Mỗi Sqft ($/Sqft) Giữa Các Khu Vực</span>
+            <span>Phân Bố Toàn Thị Trường Theo 6 Khung Giá Giao Dịch</span>
           </div>
-          <div style="height: 290px;">
-            <canvas id="rePpsChart"></canvas>
+          <div style="height: 270px;">
+            <canvas id="rePriceTierChart"></canvas>
+          </div>
+          <div class="chart-insight-note">
+            <strong>Insight:</strong> <strong>62.3%</strong> toàn bộ giao dịch tại Seattle tập trung trong vùng giá từ <strong>$300k – $750k</strong> (13,351 căn). Phân khúc triệu đô (&ge;$1M) chiếm 6.8% (1,457 căn).
           </div>
         </div>
       </div>
 
-      <div class="re-table-wrap" style="margin-bottom: 1.75rem;">
+      <!-- SECTION 2: INTERACTIVE SCATTER & MULTIDIMENSIONAL PROFILE -->
+      <div class="dashboard-section-header">
+        <h2>2. Phân Tích Tương Quan Diện Tích – Giá & So Sánh Hồ Sơ Cụm Đa Chiều</h2>
+        <span>Tương tác trực tiếp trên dữ liệu mẫu thực tế và đối chiếu 6 tiêu chí giữa các phân khúc</span>
+      </div>
+
+      <div class="charts-asymmetric">
+        <div class="re-card">
+          <div class="re-card-title">
+            <span>Biểu Đồ Phân Tán Tương Tác: Giá Bán vs. Diện Tích (1,050 Căn Mẫu)</span>
+            <div class="chart-toggle-group">
+              <button class="chart-toggle-btn active" id="btnScatterLog" onclick="switchScatterScale('logarithmic')">Trục Log</button>
+              <button class="chart-toggle-btn" id="btnScatterLinear" onclick="switchScatterScale('linear')">Tuyến tính</button>
+            </div>
+          </div>
+          <div style="height: 320px;">
+            <canvas id="reScatterChart"></canvas>
+          </div>
+          <div class="chart-insight-note">
+            <strong>Mẹo tương tác:</strong> Bấm vào tên cụm ở chú thích phía trên để ẩn/hiện từng phân khúc. Di chuột lên từng điểm để xem Giá, Diện tích, Grade và mã Zipcode thực tế.
+          </div>
+        </div>
+
+        <div class="re-card">
+          <div class="re-card-title">
+            <span>So Sánh Hồ Sơ Đa Chiều (Radar Profile)</span>
+            <div class="compare-select-row">
+              <select id="radarClusterA" class="compare-select" onchange="updateRadarChart()">
+                <option value="0" selected>Cụm 0 (Phổ thông)</option>
+                <option value="1">Cụm 1 (Khởi điểm)</option>
+                <option value="2">Cụm 2 (Gia đình)</option>
+                <option value="4">Cụm 4 (Ven đô)</option>
+                <option value="5">Cụm 5 (Dinh thự)</option>
+                <option value="3">Cụm 3 (Biệt thự)</option>
+                <option value="-1">Cụm -1 (Outliers)</option>
+              </select>
+              <span style="font-size: 0.72rem; color: var(--text-muted); font-weight: 700;">vs</span>
+              <select id="radarClusterB" class="compare-select" onchange="updateRadarChart()">
+                <option value="0">Cụm 0 (Phổ thông)</option>
+                <option value="1">Cụm 1 (Khởi điểm)</option>
+                <option value="2">Cụm 2 (Gia đình)</option>
+                <option value="4" selected>Cụm 4 (Ven đô)</option>
+                <option value="5">Cụm 5 (Dinh thự)</option>
+                <option value="3">Cụm 3 (Biệt thự)</option>
+                <option value="-1">Cụm -1 (Outliers)</option>
+              </select>
+            </div>
+          </div>
+          <div style="height: 320px;">
+            <canvas id="reRadarChart"></canvas>
+          </div>
+          <div class="chart-insight-note" id="radarInsightNote">
+            Chuẩn hóa theo thang 0–100 dựa trên 6 chỉ số thực tế: Giá trung vị, Diện tích sàn, Grade, Số phòng ngủ, Tỷ lệ có View và Độ mới (Năm XD).
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 3: GEOGRAPHY, TIME SERIES & VALUE DRIVERS -->
+      <div class="dashboard-section-header">
+        <h2>3. Điểm Nóng Zipcode, Xu Hướng Thời Gian & Yếu Tố Gia Tăng Giá Trị</h2>
+        <span>Phân tích vị trí địa lý, tính mùa vụ giao dịch và tuổi đời bất động sản</span>
+      </div>
+
+      <div class="charts-two-col">
+        <div class="re-card">
+          <div class="re-card-title">
+            <span id="zipChartTitle">Top 10 Mã Zipcode Đắt Đỏ Nhất (Giá Trung Vị $)</span>
+            <div class="chart-toggle-group">
+              <button class="chart-toggle-btn active" id="btnZipPrice" onclick="switchZipChart('price')">Đắt đỏ nhất</button>
+              <button class="chart-toggle-btn" id="btnZipVol" onclick="switchZipChart('volume')">Sôi động nhất</button>
+            </div>
+          </div>
+          <div style="height: 295px;">
+            <canvas id="reTopZipChart"></canvas>
+          </div>
+          <div class="chart-insight-note">
+            <strong>Tương tác:</strong> Bấm trực tiếp vào bất kỳ thanh Zipcode nào trên biểu đồ để nhảy sang <strong>Bản đồ</strong> và lọc riêng các căn nhà tại mã vùng đó.
+          </div>
+        </div>
+
+        <div class="re-card">
+          <div class="re-card-title">
+            <span>Xu Hướng Giao Dịch & Giá Trung Vị Theo Tháng (2014 – 2015)</span>
+          </div>
+          <div style="height: 295px;">
+            <canvas id="reMonthlyChart"></canvas>
+          </div>
+          <div class="chart-insight-note">
+            <strong>Insight:</strong> Tính mùa vụ rõ rệt: thanh khoản chạm đáy mùa đông (01/2015: 960 căn) và tăng gấp đôi vào mùa xuân (04/2015: 2,189 căn) cùng đơn giá tăng từ $254 lên <strong>$283/sqft (+11.2%)</strong>.
+          </div>
+        </div>
+      </div>
+
+      <div class="charts-two-col">
+        <div class="re-card">
+          <div class="re-card-title">
+            <span>Nguồn Cung & Giá Trung Vị Theo Thập Kỷ Xây Dựng (1920s – 2010s)</span>
+          </div>
+          <div style="height: 280px;">
+            <canvas id="reDecadeChart"></canvas>
+          </div>
+          <div class="chart-insight-note">
+            <strong>Insight:</strong> Nhà cổ thập niên 1920s ($535k) giữ giá gần ngang nhà xây mới 2010s ($540k) nhờ vị trí lõi trung tâm Seattle, trong khi nhà giai đoạn 1940s–1960s có mức giá dễ tiếp cận nhất ($380k–$400k).
+          </div>
+        </div>
+
+        <div class="re-card">
+          <div class="re-card-title">
+            <span>Tỷ Lệ Tiện Ích Cao Cấp Theo Cụm (% Có View, % Cải Tạo, % Ven Hồ)</span>
+          </div>
+          <div style="height: 280px;">
+            <canvas id="rePremiumChart"></canvas>
+          </div>
+          <div class="chart-insight-note">
+            <strong>Insight:</strong> Tỷ lệ nhà có View đẹp tăng gần <strong>10 lần</strong> từ Cụm 1 (4.1%) lên Cụm 3 (39.4%). Nhóm Outlier (-1) sở hữu tỷ lệ ven hồ Waterfront cao nhất toàn thị trường (<strong>5.41%</strong>).
+          </div>
+        </div>
+      </div>
+
+      <!-- SECTION 4: ACTIONABLE BUSINESS INSIGHTS -->
+      <div class="dashboard-section-header">
+        <h2>4. Chiến Lược Ứng Dụng & Bảng Số Liệu Chi Tiết Từng Phân Cụm</h2>
+        <span>Chuyển hóa kết quả phân cụm DBSCAN thành khuyến nghị vận hành thực tế</span>
+      </div>
+
+      <div class="insights-three-col">
+        <div class="insight-action-card" style="border-top-color: #2563eb;">
+          <h3>Chiến Lược Thanh Khoản (Cụm 0 & Cụm 2)</h3>
+          <p>
+            Chiếm <strong>69.7%</strong> số lượng giao dịch ($6.84 tỷ). Phù hợp tự động hóa định giá nhanh (Instant Valuation) với biên độ sai số thấp, tập trung marketing cho gia đình trẻ & kỹ sư khu vực North Seattle, Kirkland, Redmond.
+          </p>
+        </div>
+        <div class="insight-action-card" style="border-top-color: #0d9488;">
+          <h3>Cơ Hội Cải Tạo / House Flipping (Cụm 1 &rarr; 0/2)</h3>
+          <p>
+            Cụm 1 có tuổi nhà trung vị cao nhất (<strong>1944</strong>, Grade 6, giá $275k) nhưng tỷ lệ cải tạo mới chỉ 4.7%. Nâng cấp các căn giáp ranh khu vực Cụm 0/2 giúp tăng giá trị từ $275k lên ngưỡng $375k–$510k.
+          </p>
+        </div>
+        <div class="insight-action-card" style="border-top-color: #dc2626;">
+          <h3>Kiểm Soát Rủi Ro Thẩm Định (Cụm -1 Outliers)</h3>
+          <p>
+            388 căn ngoại lai có độ lệch Mean/Median tới <strong>+210%</strong> và tỷ lệ Waterfront cao nhất (5.41%). Hệ thống tự động gắn cờ <strong>khóa định giá tự động</strong> để chuyển chuyên gia thẩm định thực địa.
+          </p>
+        </div>
+      </div>
+
+      <div class="re-table-wrap" style="margin-bottom: 1.5rem;">
         <table>
           <thead>
             <tr>
               <th>Mã Cụm</th>
               <th>Phân Khúc Bất Động Sản</th>
-              <th>Số Lượng Căn</th>
-              <th>Giá Trung Vị</th>
-              <th>Giá Trung Bình</th>
+              <th>Số Căn & Thị Phần</th>
+              <th>Tổng Vốn Hóa</th>
+              <th>Trung Vị (P25 – P75)</th>
               <th>Diện Tích & Cấp Độ</th>
               <th>Đơn Giá ($/Sqft)</th>
-              <th>Mã Vùng Zipcode Trọng Điểm</th>
+              <th>Năm XD / % View</th>
+              <th>Zipcode Trọng Điểm</th>
               <th style="text-align: right;">Bản Đồ</th>
             </tr>
           </thead>
@@ -1248,7 +1578,8 @@
 
       <div class="re-card">
         <div class="re-card-title">
-          <span>Biểu Đồ Phân Tán Diện Tích Sàn & Giá Trị Bất Động Sản Theo Cụm DBSCAN</span>
+          <span>Biểu Đồ Phân Tán Toàn Bộ 21,436 Giao Dịch (Xuất Từ Pipeline Python DBSCAN)</span>
+          <span style="font-size: 0.74rem; color: var(--text-muted); font-weight: 500;">clusters_price_size.png</span>
         </div>
         <div style="text-align: center;">
           <img src="clusters_price_size.png" alt="Biểu đồ phân cụm giá nhà" style="max-width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--border-light);" />
@@ -1646,6 +1977,8 @@
       openView('estimator');
     }
 
+    let marketChartsInitialized = false;
+
     function openView(viewName) {
       document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
       document.querySelectorAll('.portal-nav-link').forEach(b => b.classList.remove('active'));
@@ -1655,6 +1988,10 @@
       document.getElementById('topFilterBar').style.display = (viewName === 'explorer') ? 'block' : 'none';
       if (viewName === 'explorer' && map) {
         setTimeout(() => map.invalidateSize(), 100);
+      }
+      if (viewName === 'market' && !marketChartsInitialized) {
+        marketChartsInitialized = true;
+        setTimeout(() => initMarketCharts(), 40);
       }
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
@@ -1725,59 +2062,460 @@
       }
     }
 
+    // =================================================================
+    // DỮ LIỆU THỐNG KÊ CHUYÊN SÂU TRÍCH XUẤT TỪ 21,436 GIAO DỊCH THỰC TẾ
+    // =================================================================
+    const CLUSTER_EXT_MAP = {
+      0:  { total_value_m: 3574.5, value_share_pct: 30.85, p10: 235000, p25: 285000, p50: 375000, p75: 485000,  p90: 610000,  sqft_mean: 1689, beds_mean: 3.25, baths_mean: 1.83, yr_built_median: 1964, waterfront_pct: 0.25, renovated_pct: 3.75, view_pct: 4.76,  skew_pct: 7.2 },
+      2:  { total_value_m: 3270.5, value_share_pct: 28.23, p10: 319950, p25: 390000, p50: 510000, p75: 640000,  p90: 800000,  sqft_mean: 2184, beds_mean: 3.48, baths_mean: 2.35, yr_built_median: 1985, waterfront_pct: 0.61, renovated_pct: 4.35, view_pct: 10.76, skew_pct: 6.2 },
+      4:  { total_value_m: 2013.4, value_share_pct: 17.38, p10: 447055, p25: 572115, p50: 720500, p75: 880000,  p90: 1180000, sqft_mean: 2872, beds_mean: 3.78, baths_mean: 2.67, yr_built_median: 1996, waterfront_pct: 0.96, renovated_pct: 5.31, view_pct: 17.49, skew_pct: 7.4 },
+      1:  { total_value_m: 599.7,  value_share_pct: 5.18,  p10: 175000, p25: 215000, p50: 275026, p75: 365000,  p90: 452000,  sqft_mean: 1188, beds_mean: 2.68, baths_mean: 1.24, yr_built_median: 1944, waterfront_pct: 0.55, renovated_pct: 4.72, view_pct: 4.12,  skew_pct: 9.5 },
+      5:  { total_value_m: 1209.1, value_share_pct: 10.44, p10: 649000, p25: 770000, p50: 915000, p75: 1250000, p90: 1715000, sqft_mean: 3526, beds_mean: 3.92, baths_mean: 3.01, yr_built_median: 1994, waterfront_pct: 2.48, renovated_pct: 4.44, view_pct: 24.40, skew_pct: 17.3 },
+      3:  { total_value_m: 582.4,  value_share_pct: 5.03,  p10: 875600, p25: 1037000, p50: 1280000, p75: 1700000, p90: 2456400, sqft_mean: 4375, beds_mean: 4.16, baths_mean: 3.50, yr_built_median: 1997, waterfront_pct: 4.83, renovated_pct: 3.56, view_pct: 39.44, skew_pct: 15.8 },
+      '-1': { total_value_m: 337.1, value_share_pct: 2.91, p10: 135000, p25: 199375, p50: 280000, p75: 1377500, p90: 2434200, sqft_mean: 2311, beds_mean: 2.86, baths_mean: 1.97, yr_built_median: 1945, waterfront_pct: 5.41, renovated_pct: 4.38, view_pct: 19.59, skew_pct: 210.3 }
+    };
+
+    const TOP_ZIPS_PRICE = [
+      { zip: "98039", area: "Medina", count: 49, median_price: 1905000, pps: 564.0, cluster: 4 },
+      { zip: "98004", area: "Downtown Bellevue", count: 315, median_price: 1150000, pps: 474.7, cluster: 2 },
+      { zip: "98040", area: "Mercer Island", count: 282, median_price: 993750, pps: 387.3, cluster: 2 },
+      { zip: "98112", area: "Capitol Hill / Madison", count: 268, median_price: 912500, pps: 438.7, cluster: 2 },
+      { zip: "98005", area: "East Bellevue", count: 168, median_price: 765475, pps: 314.9, cluster: 2 },
+      { zip: "98006", area: "Somerset / Bellevue", count: 490, median_price: 760000, pps: 298.5, cluster: 2 },
+      { zip: "98119", area: "Queen Anne", count: 184, median_price: 744975, pps: 432.3, cluster: 2 },
+      { zip: "98075", area: "Sammamish Plateau", count: 358, median_price: 739999, pps: 268.6, cluster: 5 },
+      { zip: "98109", area: "South Lake Union", count: 109, median_price: 736000, pps: 433.4, cluster: 2 },
+      { zip: "98102", area: "Eastlake", count: 105, median_price: 720000, pps: 423.2, cluster: 2 }
+    ];
+
+    const TOP_ZIPS_VOL = [
+      { zip: "98103", area: "Green Lake / Fremont", count: 600, median_price: 550000, pps: 369.4, cluster: 0 },
+      { zip: "98038", area: "Maple Valley", count: 587, median_price: 342000, pps: 173.4, cluster: 0 },
+      { zip: "98115", area: "Wedgwood / Ravenna", count: 576, median_price: 564750, pps: 354.0, cluster: 0 },
+      { zip: "98052", area: "Redmond", count: 571, median_price: 615000, pps: 280.3, cluster: 2 },
+      { zip: "98117", area: "Ballard / Crown Hill", count: 548, median_price: 542500, pps: 362.4, cluster: 0 },
+      { zip: "98042", area: "Kent / Covington", count: 547, median_price: 292500, pps: 164.3, cluster: 0 },
+      { zip: "98034", area: "Kirkland North", count: 543, median_price: 445000, pps: 265.9, cluster: 0 },
+      { zip: "98118", area: "Rainier Valley", count: 499, median_price: 366000, pps: 261.4, cluster: 0 },
+      { zip: "98023", area: "Federal Way", count: 492, median_price: 268750, pps: 148.4, cluster: 0 },
+      { zip: "98006", area: "Somerset / Bellevue", count: 490, median_price: 760000, pps: 298.5, cluster: 2 }
+    ];
+
+    const PRICE_TIERS = [
+      { label: "< $300k", count: 4524, pct: 21.1, color: "#0d9488" },
+      { label: "$300k–$500k", count: 7927, pct: 37.0, color: "#2563eb" },
+      { label: "$500k–$750k", count: 5424, pct: 25.3, color: "#16a34a" },
+      { label: "$750k–$1M", count: 2104, pct: 9.8, color: "#d97706" },
+      { label: "$1M–$1.5M", count: 945, pct: 4.4, color: "#7c3aed" },
+      { label: "> $1.5M", count: 512, pct: 2.4, color: "#be185d" }
+    ];
+
+    const MONTHLY_TREND = [
+      { ym: "05/14", count: 1768, median_price: 465000, pps: 263.5 },
+      { ym: "06/14", count: 2180, median_price: 465000, pps: 264.8 },
+      { ym: "07/14", count: 2211, median_price: 465000, pps: 259.7 },
+      { ym: "08/14", count: 1937, median_price: 442000, pps: 259.8 },
+      { ym: "09/14", count: 1773, median_price: 450000, pps: 259.6 },
+      { ym: "10/14", count: 1872, median_price: 447000, pps: 262.9 },
+      { ym: "11/14", count: 1403, median_price: 435000, pps: 258.7 },
+      { ym: "12/14", count: 1455, median_price: 432500, pps: 254.3 },
+      { ym: "01/15", count: 960,  median_price: 438500, pps: 256.0 },
+      { ym: "02/15", count: 1223, median_price: 425000, pps: 259.3 },
+      { ym: "03/15", count: 1835, median_price: 450000, pps: 273.2 },
+      { ym: "04/15", count: 2189, median_price: 479000, pps: 278.7 },
+      { ym: "05/15", count: 630,  median_price: 455750, pps: 282.8 }
+    ];
+
+    const DECADE_STATS = [
+      { decade: "1920s", count: 1179, median_price: 535000, avg_grade: 7.10 },
+      { decade: "1930s", count: 520,  median_price: 481750, avg_grade: 7.15 },
+      { decade: "1940s", count: 1740, median_price: 389000, avg_grade: 6.70 },
+      { decade: "1950s", count: 2420, median_price: 400000, avg_grade: 7.15 },
+      { decade: "1960s", count: 2630, median_price: 380000, avg_grade: 7.34 },
+      { decade: "1970s", count: 2268, median_price: 437250, avg_grade: 7.67 },
+      { decade: "1980s", count: 2267, median_price: 450000, avg_grade: 7.98 },
+      { decade: "1990s", count: 2225, median_price: 485500, avg_grade: 8.40 },
+      { decade: "2000s", count: 3509, median_price: 495000, avg_grade: 8.31 },
+      { decade: "2010s", count: 1238, median_price: 539950, avg_grade: 8.41 }
+    ];
+
+    let priceChartInst = null;
+    let scatterChartInst = null;
+    let radarChartInst = null;
+    let topZipChartInst = null;
+    let currentZipMode = 'price';
+
     function filterMapToClusterFromTable(clusterId) {
       openView('explorer');
       selectClusterQuick(String(clusterId));
     }
 
+    function filterMapToZipcode(zip) {
+      openView('explorer');
+      document.getElementById('reClusterSelect').value = 'ALL';
+      document.getElementById('rePriceSelect').value = 'ALL';
+      document.getElementById('reBedsSelect').value = 'ALL';
+      document.getElementById('reSearchInput').value = zip;
+      applyMapAndListFilter(true);
+    }
+
+    function fmtK(v) {
+      if (v >= 1000000) return '$' + (v / 1000000).toFixed(2) + 'M';
+      return '$' + Math.round(v / 1000) + 'k';
+    }
+
     function renderMarketReportTable() {
       const tbody = document.getElementById('marketReportTableBody');
-      tbody.innerHTML = REAL_ESTATE_CLUSTERS.map(c => `
+      tbody.innerHTML = REAL_ESTATE_CLUSTERS.map(c => {
+        const ext = CLUSTER_EXT_MAP[c.cluster] || {};
+        return `
         <tr>
-          <td><span style="background:${c.badgeColor}; color:white; padding:0.2rem 0.55rem; border-radius:4px; font-size:0.72rem; font-weight:700;">${c.badgeText}</span></td>
-          <td><strong>${c.segment_name}</strong><br/><span style="font-size:0.78rem; color:#6b7280;">${c.area_title}</span></td>
-          <td><strong>${c.count.toLocaleString('en-US')}</strong> (${c.market_share_pct}%)</td>
-          <td style="font-weight:700; color:#111827;">$${c.price_median.toLocaleString('en-US')}</td>
-          <td>$${c.price_mean.toLocaleString('en-US')}</td>
-          <td>${c.sqft_median.toLocaleString('en-US')} sqft (Grade ${c.grade})</td>
+          <td><span style="background:${c.badgeColor}; color:white; padding:0.2rem 0.55rem; border-radius:4px; font-size:0.72rem; font-weight:700; white-space:nowrap;">${c.badgeText}</span></td>
+          <td><strong>${c.segment_name}</strong><br/><span style="font-size:0.77rem; color:#6b7280;">${c.area_title}</span></td>
+          <td><strong>${c.count.toLocaleString('en-US')}</strong><br/><span style="font-size:0.77rem; color:#6b7280;">${c.market_share_pct}% số căn</span></td>
+          <td><strong>$${ext.total_value_m ? ext.total_value_m.toLocaleString('en-US') : '—'}M</strong><br/><span style="font-size:0.77rem; color:#006aff; font-weight:600;">${ext.value_share_pct || 0}% vốn hóa</span></td>
+          <td><strong style="color:#111827;">$${c.price_median.toLocaleString('en-US')}</strong><br/><span style="font-size:0.75rem; color:#6b7280;">IQR: ${fmtK(ext.p25)} – ${fmtK(ext.p75)}</span></td>
+          <td>${c.sqft_median.toLocaleString('en-US')} sqft<br/><span style="font-size:0.76rem; color:#6b7280;">Grade ${c.grade} • ${ext.beds_mean} bd / ${ext.baths_mean} ba</span></td>
           <td style="font-weight:700; color:#006aff;">$${c.price_per_sqft}/sqft</td>
-          <td>${c.top_zipcodes}</td>
+          <td><strong>${ext.yr_built_median}</strong><br/><span style="font-size:0.75rem; color:#0f766e;">View: ${ext.view_pct}% • Hồ: ${ext.waterfront_pct}%</span></td>
+          <td style="font-size:0.79rem;">${c.top_zipcodes}</td>
           <td style="text-align: right;">
             <button class="preset-btn" onclick="filterMapToClusterFromTable(${c.cluster})">
-              Lọc trên bản đồ →
+              Lọc bản đồ &rarr;
             </button>
           </td>
         </tr>
-      `).join('');
+      `;
+      }).join('');
+    }
+
+    function renderPriceChart(mode) {
+      if (priceChartInst) priceChartInst.destroy();
+      const labels = REAL_ESTATE_CLUSTERS.map(c => c.cluster === -1 ? 'Outliers (-1)' : `Cụm ${c.cluster}`);
+      const ctx = document.getElementById('rePriceChart');
+
+      if (mode === 'range') {
+        priceChartInst = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Khoảng P25 – P75 ($)',
+                data: REAL_ESTATE_CLUSTERS.map(c => {
+                  const e = CLUSTER_EXT_MAP[c.cluster];
+                  return [e.p25, e.p75];
+                }),
+                backgroundColor: REAL_ESTATE_CLUSTERS.map(c => c.badgeColor + '44'),
+                borderColor: REAL_ESTATE_CLUSTERS.map(c => c.badgeColor),
+                borderWidth: 1.5,
+                borderRadius: 4,
+                borderSkipped: false
+              },
+              {
+                type: 'scatter',
+                label: 'Giá Trung Vị - Median ($)',
+                data: REAL_ESTATE_CLUSTERS.map((c, idx) => ({ x: labels[idx], y: c.price_median })),
+                backgroundColor: '#111827',
+                borderColor: '#ffffff',
+                borderWidth: 2,
+                pointRadius: 6,
+                pointHoverRadius: 8
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: {
+                ticks: { callback: v => fmtK(v) }
+              }
+            },
+            plugins: {
+              tooltip: {
+                callbacks: {
+                  label: ctx => {
+                    const c = REAL_ESTATE_CLUSTERS[ctx.dataIndex];
+                    const e = CLUSTER_EXT_MAP[c.cluster];
+                    if (ctx.datasetIndex === 0) {
+                      return `P25–P75: $${e.p25.toLocaleString('en-US')} – $${e.p75.toLocaleString('en-US')}`;
+                    }
+                    return `Trung vị: $${c.price_median.toLocaleString('en-US')} (Mean: $${c.price_mean.toLocaleString('en-US')})`;
+                  }
+                }
+              }
+            }
+          }
+        });
+      } else {
+        priceChartInst = new Chart(ctx, {
+          type: 'bar',
+          data: {
+            labels,
+            datasets: [
+              {
+                label: 'Giá Trung Vị - Median ($)',
+                data: REAL_ESTATE_CLUSTERS.map(c => c.price_median),
+                backgroundColor: '#006aff',
+                borderRadius: 4
+              },
+              {
+                label: 'Giá Trung Bình - Mean ($)',
+                data: REAL_ESTATE_CLUSTERS.map(c => c.price_mean),
+                backgroundColor: REAL_ESTATE_CLUSTERS.map(c => c.cluster === -1 ? '#dc2626' : '#93c5fd'),
+                borderRadius: 4
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              y: { ticks: { callback: v => fmtK(v) } }
+            }
+          }
+        });
+      }
+    }
+
+    function switchPriceChartMode(mode) {
+      document.getElementById('btnPriceModeRange').classList.toggle('active', mode === 'range');
+      document.getElementById('btnPriceModeMean').classList.toggle('active', mode === 'mean');
+      renderPriceChart(mode);
+    }
+
+    function renderScatterChart(scaleType) {
+      if (scatterChartInst) scatterChartInst.destroy();
+      const datasets = REAL_ESTATE_CLUSTERS.map(c => {
+        const pts = SAMPLED_HOUSES
+          .filter(h => h.c === c.cluster)
+          .map(h => ({ x: h.s, y: h.p, z: h.z, g: h.g, bd: h.bd, ba: h.ba }));
+        return {
+          label: c.cluster === -1 ? 'Outliers (-1)' : `Cụm ${c.cluster} (G${c.grade})`,
+          data: pts,
+          backgroundColor: c.badgeColor + 'aa',
+          borderColor: c.badgeColor,
+          pointRadius: c.cluster === -1 ? 4 : 3.2,
+          pointHoverRadius: 6
+        };
+      });
+
+      scatterChartInst = new Chart(document.getElementById('reScatterChart'), {
+        type: 'scatter',
+        data: { datasets },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            x: {
+              title: { display: true, text: 'Diện tích sàn sử dụng (Sqft Living)', font: { size: 11, weight: '600' } },
+              ticks: { callback: v => v.toLocaleString('en-US') }
+            },
+            y: {
+              type: scaleType,
+              title: { display: true, text: scaleType === 'logarithmic' ? 'Giá bán USD (Thang Log)' : 'Giá bán USD (Tuyến tính)', font: { size: 11, weight: '600' } },
+              ticks: { callback: v => fmtK(v) }
+            }
+          },
+          plugins: {
+            legend: { position: 'top', labels: { boxWidth: 10, font: { size: 11 } } },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const r = ctx.raw;
+                  const pps = Math.round(r.y / Math.max(1, r.x));
+                  return `${ctx.dataset.label}: $${r.y.toLocaleString('en-US')} • ${r.x.toLocaleString('en-US')} sqft ($${pps}/sqft) • ${r.bd}bd/${r.ba}ba • Zip ${r.z}`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function switchScatterScale(scaleType) {
+      document.getElementById('btnScatterLog').classList.toggle('active', scaleType === 'logarithmic');
+      document.getElementById('btnScatterLinear').classList.toggle('active', scaleType === 'linear');
+      renderScatterChart(scaleType);
+    }
+
+    function buildRadarValues(clusterId) {
+      const c = CLUSTER_MAP_OBJ[clusterId];
+      const e = CLUSTER_EXT_MAP[clusterId];
+      if (!c || !e) return [0, 0, 0, 0, 0, 0];
+      // Normalize 0-100 across market ranges
+      const priceScore = Math.min(100, Math.round((c.price_median / 1280000) * 100));
+      const sqftScore = Math.min(100, Math.round((c.sqft_median / 4260) * 100));
+      const gradeScore = Math.min(100, Math.round(((c.grade - 5) / 6) * 100));
+      const bedsScore = Math.min(100, Math.round(((e.beds_mean - 2) / 2.5) * 100));
+      const viewScore = Math.min(100, Math.round((e.view_pct / 40) * 100));
+      const newerScore = Math.min(100, Math.max(10, Math.round(((e.yr_built_median - 1935) / 65) * 100)));
+      return [priceScore, sqftScore, gradeScore, bedsScore, viewScore, newerScore];
+    }
+
+    function updateRadarChart() {
+      const clA = parseInt(document.getElementById('radarClusterA').value, 10);
+      const clB = parseInt(document.getElementById('radarClusterB').value, 10);
+      const objA = CLUSTER_MAP_OBJ[clA];
+      const objB = CLUSTER_MAP_OBJ[clB];
+      if (!objA || !objB) return;
+
+      if (radarChartInst) radarChartInst.destroy();
+      radarChartInst = new Chart(document.getElementById('reRadarChart'), {
+        type: 'radar',
+        data: {
+          labels: ['Giá Trung Vị', 'Diện Tích Sàn', 'Cấp Độ (Grade)', 'Số Phòng Ngủ', 'Tỷ Lệ Có View', 'Độ Mới (Năm XD)'],
+          datasets: [
+            {
+              label: objA.badgeText,
+              data: buildRadarValues(clA),
+              backgroundColor: objA.badgeColor + '33',
+              borderColor: objA.badgeColor,
+              pointBackgroundColor: objA.badgeColor,
+              borderWidth: 2
+            },
+            {
+              label: objB.badgeText,
+              data: buildRadarValues(clB),
+              backgroundColor: objB.badgeColor + '33',
+              borderColor: objB.badgeColor,
+              pointBackgroundColor: objB.badgeColor,
+              borderWidth: 2
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            r: {
+              min: 0,
+              max: 100,
+              ticks: { stepSize: 25, display: false },
+              pointLabels: { font: { size: 11, weight: '600' } }
+            }
+          },
+          plugins: {
+            legend: { position: 'top', labels: { font: { size: 11 } } }
+          }
+        }
+      });
+
+      const diffPrice = objB.price_median - objA.price_median;
+      const eA = CLUSTER_EXT_MAP[clA], eB = CLUSTER_EXT_MAP[clB];
+      document.getElementById('radarInsightNote').innerHTML =
+        `<strong>Đối chiếu:</strong> ${objB.badgeText} có giá trung vị <strong>${diffPrice >= 0 ? '+' : ''}$${diffPrice.toLocaleString('en-US')}</strong> so với ${objA.badgeText}, năm XD trung vị <strong>${eB.yr_built_median}</strong> vs <strong>${eA.yr_built_median}</strong>, tỷ lệ View <strong>${eB.view_pct}%</strong> vs <strong>${eA.view_pct}%</strong>.`;
+    }
+
+    function renderTopZipChart(mode) {
+      currentZipMode = mode;
+      if (topZipChartInst) topZipChartInst.destroy();
+      const dataset = mode === 'price' ? TOP_ZIPS_PRICE : TOP_ZIPS_VOL;
+      document.getElementById('zipChartTitle').textContent =
+        mode === 'price'
+          ? 'Top 10 Mã Zipcode Đắt Đỏ Nhất (Giá Trung Vị $)'
+          : 'Top 10 Mã Zipcode Giao Dịch Sôi Động Nhất (Số Căn)';
+
+      topZipChartInst = new Chart(document.getElementById('reTopZipChart'), {
+        type: 'bar',
+        data: {
+          labels: dataset.map(d => `${d.zip} (${d.area})`),
+          datasets: [{
+            label: mode === 'price' ? 'Giá Trung Vị ($)' : 'Số Giao Dịch (Căn)',
+            data: dataset.map(d => mode === 'price' ? d.median_price : d.count),
+            backgroundColor: dataset.map(d => (CLUSTER_MAP_OBJ[d.cluster] || REAL_ESTATE_CLUSTERS[0]).badgeColor),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          indexAxis: 'y',
+          responsive: true,
+          maintainAspectRatio: false,
+          onClick: (evt, elems) => {
+            if (elems.length > 0) {
+              const item = dataset[elems[0].index];
+              if (item) filterMapToZipcode(item.zip);
+            }
+          },
+          scales: {
+            x: {
+              ticks: { callback: v => mode === 'price' ? fmtK(v) : v }
+            },
+            y: {
+              ticks: { font: { size: 11 } }
+            }
+          },
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const d = dataset[ctx.dataIndex];
+                  return `Trung vị: $${d.median_price.toLocaleString('en-US')} • ${d.count} căn • $${d.pps}/sqft (Bấm để xem trên bản đồ)`;
+                }
+              }
+            }
+          }
+        }
+      });
+    }
+
+    function switchZipChart(mode) {
+      document.getElementById('btnZipPrice').classList.toggle('active', mode === 'price');
+      document.getElementById('btnZipVol').classList.toggle('active', mode === 'volume');
+      renderTopZipChart(mode);
     }
 
     function initMarketCharts() {
       const labels = REAL_ESTATE_CLUSTERS.map(c => c.cluster === -1 ? 'Outliers (-1)' : `Cụm ${c.cluster}`);
-      new Chart(document.getElementById('rePriceChart'), {
+
+      // 1. Volume Share vs Value Share
+      new Chart(document.getElementById('reShareCompareChart'), {
         type: 'bar',
         data: {
           labels,
           datasets: [
             {
-              label: 'Giá Trung Vị - Median ($)',
-              data: REAL_ESTATE_CLUSTERS.map(c => c.price_median),
-              backgroundColor: '#006aff',
+              label: 'Thị phần Số Lượng (% Căn)',
+              data: REAL_ESTATE_CLUSTERS.map(c => c.market_share_pct),
+              backgroundColor: '#93c5fd',
               borderRadius: 4
             },
             {
-              label: 'Giá Trung Bình - Mean ($)',
-              data: REAL_ESTATE_CLUSTERS.map(c => c.price_mean),
-              backgroundColor: REAL_ESTATE_CLUSTERS.map(c => c.cluster === -1 ? '#b91c1c' : '#93c5fd'),
+              label: 'Thị phần Vốn Hóa (% Tổng USD)',
+              data: REAL_ESTATE_CLUSTERS.map(c => CLUSTER_EXT_MAP[c.cluster].value_share_pct),
+              backgroundColor: '#006aff',
               borderRadius: 4
             }
           ]
         },
         options: {
           responsive: true,
-          maintainAspectRatio: false
+          maintainAspectRatio: false,
+          scales: {
+            y: { ticks: { callback: v => v + '%' } }
+          },
+          plugins: {
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const c = REAL_ESTATE_CLUSTERS[ctx.dataIndex];
+                  const e = CLUSTER_EXT_MAP[c.cluster];
+                  return ctx.datasetIndex === 0
+                    ? `Số lượng: ${c.count.toLocaleString('en-US')} căn (${c.market_share_pct}%)`
+                    : `Vốn hóa: $${e.total_value_m.toLocaleString('en-US')}M (${e.value_share_pct}%)`;
+                }
+              }
+            }
+          }
         }
       });
 
+      // 2. Price IQR Range / Median vs Mean
+      renderPriceChart('range');
+
+      // 3. Price per Sqft
       new Chart(document.getElementById('rePpsChart'), {
         type: 'bar',
         data: {
@@ -1793,16 +2531,195 @@
         },
         options: {
           responsive: true,
-          maintainAspectRatio: false
+          maintainAspectRatio: false,
+          plugins: { legend: { display: false } },
+          scales: {
+            y: { ticks: { callback: v => '$' + v } }
+          }
+        }
+      });
+
+      // 4. Price Tier Distribution
+      new Chart(document.getElementById('rePriceTierChart'), {
+        type: 'bar',
+        data: {
+          labels: PRICE_TIERS.map(t => t.label),
+          datasets: [{
+            label: 'Số lượng căn',
+            data: PRICE_TIERS.map(t => t.count),
+            backgroundColor: PRICE_TIERS.map(t => t.color),
+            borderRadius: 4
+          }]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          plugins: {
+            legend: { display: false },
+            tooltip: {
+              callbacks: {
+                label: ctx => {
+                  const t = PRICE_TIERS[ctx.dataIndex];
+                  return `${t.count.toLocaleString('en-US')} căn (${t.pct}% toàn thị trường)`;
+                }
+              }
+            }
+          },
+          scales: {
+            y: { ticks: { callback: v => v.toLocaleString('en-US') } }
+          }
+        }
+      });
+
+      // 5. Interactive Scatter (Price vs Sqft)
+      renderScatterChart('logarithmic');
+
+      // 6. Radar Profile Comparator
+      updateRadarChart();
+
+      // 7. Top 10 Zipcodes
+      renderTopZipChart('price');
+
+      // 8. Monthly Market Trend (Volume + Median Price)
+      new Chart(document.getElementById('reMonthlyChart'), {
+        type: 'bar',
+        data: {
+          labels: MONTHLY_TREND.map(m => m.ym),
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Khối lượng giao dịch (Căn)',
+              data: MONTHLY_TREND.map(m => m.count),
+              backgroundColor: '#bfdbfe',
+              borderRadius: 3,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: 'Giá Trung Vị ($)',
+              data: MONTHLY_TREND.map(m => m.median_price),
+              borderColor: '#006aff',
+              backgroundColor: '#006aff',
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 3.5,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              position: 'left',
+              title: { display: true, text: 'Số giao dịch', font: { size: 10 } }
+            },
+            y1: {
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              min: 400000,
+              max: 500000,
+              ticks: { callback: v => fmtK(v) },
+              title: { display: true, text: 'Giá trung vị ($)', font: { size: 10 } }
+            }
+          }
+        }
+      });
+
+      // 9. Decade Built vs Price & Supply
+      new Chart(document.getElementById('reDecadeChart'), {
+        type: 'bar',
+        data: {
+          labels: DECADE_STATS.map(d => d.decade),
+          datasets: [
+            {
+              type: 'bar',
+              label: 'Số căn xây dựng',
+              data: DECADE_STATS.map(d => d.count),
+              backgroundColor: '#d1fae5',
+              borderColor: '#0d9488',
+              borderWidth: 1,
+              borderRadius: 3,
+              yAxisID: 'y'
+            },
+            {
+              type: 'line',
+              label: 'Giá Trung Vị ($)',
+              data: DECADE_STATS.map(d => d.median_price),
+              borderColor: '#c2410c',
+              backgroundColor: '#c2410c',
+              borderWidth: 2.5,
+              tension: 0.3,
+              pointRadius: 3.5,
+              yAxisID: 'y1'
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: {
+              position: 'left',
+              title: { display: true, text: 'Số lượng nhà', font: { size: 10 } }
+            },
+            y1: {
+              position: 'right',
+              grid: { drawOnChartArea: false },
+              min: 340000,
+              max: 580000,
+              ticks: { callback: v => fmtK(v) },
+              title: { display: true, text: 'Giá trung vị ($)', font: { size: 10 } }
+            }
+          }
+        }
+      });
+
+      // 10. Premium Drivers (% View, % Renovated, % Waterfront)
+      new Chart(document.getElementById('rePremiumChart'), {
+        type: 'bar',
+        data: {
+          labels,
+          datasets: [
+            {
+              label: '% Có View Đẹp',
+              data: REAL_ESTATE_CLUSTERS.map(c => CLUSTER_EXT_MAP[c.cluster].view_pct),
+              backgroundColor: '#2563eb',
+              borderRadius: 3
+            },
+            {
+              label: '% Đã Cải Tạo',
+              data: REAL_ESTATE_CLUSTERS.map(c => CLUSTER_EXT_MAP[c.cluster].renovated_pct),
+              backgroundColor: '#d97706',
+              borderRadius: 3
+            },
+            {
+              label: '% Ven Hồ (Waterfront)',
+              data: REAL_ESTATE_CLUSTERS.map(c => CLUSTER_EXT_MAP[c.cluster].waterfront_pct),
+              backgroundColor: '#0d9488',
+              borderRadius: 3
+            }
+          ]
+        },
+        options: {
+          responsive: true,
+          maintainAspectRatio: false,
+          scales: {
+            y: { ticks: { callback: v => v + '%' } }
+          }
         }
       });
     }
 
     function downloadMarketCSV() {
-      const headers = ["Cluster", "Segment", "Area", "Count", "MarketShare(%)", "MedianPrice($)", "MeanPrice($)", "MedianSqft", "PricePerSqft($)", "Zipcodes"];
-      const rows = REAL_ESTATE_CLUSTERS.map(c => [
-        c.cluster, `"${c.segment_name}"`, `"${c.area_title}"`, c.count, c.market_share_pct, c.price_median, c.price_mean, c.sqft_median, c.price_per_sqft, `"${c.top_zipcodes}"`
-      ]);
+      const headers = ["Cluster", "Segment", "Area", "Count", "MarketShare(%)", "TotalValue($M)", "ValueShare(%)", "P25($)", "MedianPrice($)", "P75($)", "MeanPrice($)", "MedianSqft", "PricePerSqft($)", "YrBuiltMedian", "View(%)", "Waterfront(%)", "Zipcodes"];
+      const rows = REAL_ESTATE_CLUSTERS.map(c => {
+        const e = CLUSTER_EXT_MAP[c.cluster];
+        return [
+          c.cluster, `"${c.segment_name}"`, `"${c.area_title}"`, c.count, c.market_share_pct, e.total_value_m, e.value_share_pct, e.p25, c.price_median, e.p75, c.price_mean, c.sqft_median, c.price_per_sqft, e.yr_built_median, e.view_pct, e.waterfront_pct, `"${c.top_zipcodes}"`
+        ];
+      });
       const csv = "\uFEFF" + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
       const blob = new Blob([csv], { type: "text/csv;charset=utf-8;" });
       const a = document.createElement("a");
@@ -1816,7 +2733,6 @@
     applyMapAndListFilter(false);
     calculateHomeValue();
     renderMarketReportTable();
-    initMarketCharts();
   </script>
 </body>
 </html>
